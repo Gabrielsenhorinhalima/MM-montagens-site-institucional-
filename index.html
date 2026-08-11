@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM Montagens | Montagem de Móveis em Belo Horizonte e Região Metropolitana</title>
+<meta name="description" content="Montagem profissional de móveis em Belo Horizonte e região metropolitana. Atendemos residências, lojas e empresas com agilidade e qualidade. Fale com um montador no WhatsApp.">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="data:image/jpeg;base64,__LOGO_BASE64__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --onyx:#0a0908;
+    --iron:#1d1a17;
+    --iron-2:#2b2721;
+    --steel:#5c574c;
+    --steel-light:#948c7a;
+    --bone:#f1ece0;
+    --bone-dim:#b6ae9c;
+    --gold:#cd9d3a;
+    --gold-bright:#f0c24d;
+    --gold-deep:#8a6a26;
+    --container:1180px;
+    --header-h:76px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Work Sans',sans-serif;
+    color:var(--bone);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'%3E%3Cpolygon points='15,1 45,1 59,26 45,51 15,51 1,26' fill='none' stroke='%23ffffff' stroke-width='0.5' opacity='0.03'/%3E%3C/svg%3E") repeat,
+      linear-gradient(160deg, var(--onyx) 0%, var(--iron) 45%, var(--iron-2) 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Oswald',sans-serif; margin:0; color:var(--bone); font-weight:600; letter-spacing:.01em;}
+  p{margin:0; line-height:1.7; color:var(--bone-dim);}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none; margin:0; padding:0;}
+  button{font-family:inherit; cursor:pointer;}
+
+  .container{max-width:var(--container); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.78rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 14px;
+  }
+  .center{text-align:center; margin-left:auto; margin-right:auto;}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ---------- Logo badge (shared) ---------- */
+  .logo-badge{
+    position:relative;
+    display:inline-flex;
+    border-radius:14px;
+    overflow:hidden;
+    flex-shrink:0;
+    box-shadow:
+      0 0 0 1px rgba(205,157,58,.3),
+      0 6px 22px 4px rgba(150,140,130,.28),
+      0 2px 8px rgba(0,0,0,.55);
+  }
+  .logo-badge img{width:100%; height:100%; object-fit:cover;}
+
+  /* ================= HEADER ================= */
+  header{
+    position:sticky; top:0; z-index:200;
+    background:rgba(10,9,8,.82);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(205,157,58,.15);
+    transition:box-shadow .3s ease;
+  }
+  header.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  .header-inner{
+    max-width:var(--container); margin:0 auto; padding:0 28px;
+    height:var(--header-h);
+    display:flex; align-items:center; justify-content:space-between;
+    gap:24px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .logo-badge{width:52px; height:52px;}
+  .brand-name{font-family:'Oswald',sans-serif; font-size:1.05rem; letter-spacing:.06em; color:var(--bone); display:none;}
+  .nav-menu{display:flex; align-items:center; gap:36px;}
+  .nav-menu a{
+    font-size:.94rem; font-weight:500; color:var(--bone-dim);
+    position:relative; padding:6px 0; transition:color .25s ease;
+  }
+  .nav-menu a::after{
+    content:''; position:absolute; left:0; right:100%; bottom:0; height:2px;
+    background:var(--gold); transition:right .28s ease;
+  }
+  .nav-menu a:hover{color:var(--bone);}
+  .nav-menu a:hover::after{right:0;}
+
+  .nav-toggle{
+    display:none; background:none; border:none; width:40px; height:40px;
+    flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    z-index:210;
+  }
+  .nav-toggle span{width:22px; height:2px; background:var(--gold); transition:transform .3s ease, opacity .3s ease;}
+  .nav-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.active span:nth-child(2){opacity:0;}
+  .nav-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ================= HERO INTRO ================= */
+  .hero-intro{
+    padding:76px 28px 52px;
+    text-align:center;
+    max-width:760px;
+    margin:0 auto;
+  }
+  .hero-intro h1{
+    font-size:clamp(1.9rem, 4.4vw, 3rem);
+    line-height:1.16;
+    margin-bottom:16px;
+  }
+  .hero-sub{font-size:1.05rem; max-width:560px; margin:0 auto 28px;}
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--gold-bright); border:1px solid rgba(205,157,58,.4); border-radius:100px;
+    padding:11px 22px; transition:border-color .25s ease, background .25s ease;
+  }
+  .btn-ghost:hover{border-color:var(--gold-bright); background:rgba(205,157,58,.08);}
+
+  /* ================= CAROUSEL ================= */
+  .carousel-section{padding:0 0 4px;}
+  .carousel{
+    position:relative;
+    max-width:1320px; margin:0 auto; padding:0 12px;
+  }
+  .carousel-viewport{
+    overflow:hidden; border-radius:18px;
+    box-shadow:0 24px 60px -18px rgba(0,0,0,.7), 0 0 0 1px rgba(205,157,58,.14);
+  }
+  .carousel-track{display:flex; transition:transform .6s cubic-bezier(.65,0,.35,1);}
+  .carousel-slide{flex:0 0 100%; min-width:0;}
+  .slide-placeholder{
+    height:min(64vh, 540px); min-height:280px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    text-align:center; padding:24px;
+    color:var(--steel-light);
+  }
+  .slide-placeholder svg{width:44px; height:44px; opacity:.55;}
+  .slide-placeholder p{
+    font-family:'IBM Plex Mono',monospace; font-size:.82rem; letter-spacing:.03em; color:var(--steel-light); max-width:340px;
+  }
+  .carousel-slide:nth-child(1) .slide-placeholder{background:radial-gradient(circle at 30% 20%, #2c2822 0%, #16140f 70%);}
+  .carousel-slide:nth-child(2) .slide-placeholder{background:radial-gradient(circle at 70% 30%, #302a1c 0%, #14120d 70%);}
+  .carousel-slide:nth-child(3) .slide-placeholder{background:radial-gradient(circle at 40% 70%, #262320 0%, #131110 70%);}
+  .carousel-slide:nth-child(4) .slide-placeholder{background:radial-gradient(circle at 60% 25%, #2c261a 0%, #15130e 70%);}
+  .carousel-slide:nth-child(5) .slide-placeholder{background:radial-gradient(circle at 25% 65%, #292521 0%, #131211 70%);}
+  .carousel-slide:nth-child(6) .slide-placeholder{background:radial-gradient(circle at 75% 60%, #2e2818 0%, #15130d 70%);}
+
+  .carousel-arrow{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:46px; height:46px; border-radius:50%;
+    background:rgba(10,9,8,.6); border:1px solid rgba(205,157,58,.35);
+    color:var(--gold-bright); display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(6px); transition:background .25s ease, border-color .25s ease;
+    z-index:5;
+  }
+  .carousel-arrow:hover{background:rgba(205,157,58,.18); border-color:var(--gold-bright);}
+  .carousel-arrow.prev{left:22px;}
+  .carousel-arrow.next{right:22px;}
+
+  .carousel-dots{
+    display:flex; justify-content:center; align-items:center; gap:10px;
+    padding:20px 0 6px;
+  }
+  .dot{
+    width:11px; height:11px; padding:0; border:1px solid rgba(205,157,58,.5);
+    background:transparent;
+    clip-path:polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+    transition:background .25s ease, transform .25s ease;
+  }
+  .dot.active{background:var(--gold); transform:scale(1.25);}
+
+  /* ---------- Hex divider ---------- */
+  .hex-divider{
+    height:30px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='28' viewBox='0 0 34 28'%3E%3Cpolygon points='9,1 25,1 33,14 25,27 9,27 1,14' fill='none' stroke='%23cd9d3a' stroke-width='1.1' opacity='0.4'/%3E%3C/svg%3E");
+    background-repeat:repeat-x; background-position:center;
+    margin:8px 0;
+  }
+
+  /* ================= SECTIONS (shared) ================= */
+  section[id]{scroll-margin-top:88px;}
+  .section-pad{padding:88px 28px;}
+
+  /* ---------- QUEM SOMOS ---------- */
+  .quem-somos .section-inner{
+    max-width:var(--container); margin:0 auto;
+    display:grid; grid-template-columns:1.15fr .85fr; gap:64px; align-items:center;
+  }
+  .quem-somos h2{font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:20px;}
+  .quem-somos p + p{margin-top:14px;}
+  .quem-somos p{max-width:540px;}
+  .hex-deco{width:100%; height:auto; opacity:.9;}
+  .hex-deco .hg{stroke:var(--gold);}
+  .hex-deco .hs{stroke:var(--steel-light);}
+
+  /* ---------- SERVIÇOS ---------- */
+  .servicos{background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.22) 100%);}
+  .servicos .section-inner{max-width:var(--container); margin:0 auto;}
+  .servicos h2{font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:40px;}
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .service-card{
+    background:rgba(255,255,255,.02);
+    border:1px solid rgba(205,157,58,.14);
+    border-radius:16px;
+    padding:30px 26px;
+    transition:transform .3s ease, border-color .3s ease, background .3s ease;
+  }
+  .service-card:hover{transform:translateY(-5px); border-color:rgba(205,157,58,.5); background:rgba(255,255,255,.035);}
+  .hex-icon{width:60px; height:60px; margin-bottom:18px;}
+  .hex-icon svg{width:100%; height:100%;}
+  .service-card h3{font-size:1.08rem; margin-bottom:8px; font-weight:600;}
+  .service-card p{font-size:.92rem;}
+  .service-card:nth-child(1){transition-delay:0s;}
+  .service-card:nth-child(2){transition-delay:.07s;}
+  .service-card:nth-child(3){transition-delay:.14s;}
+  .service-card:nth-child(4){transition-delay:.21s;}
+  .service-card:nth-child(5){transition-delay:.28s;}
+  .service-card:nth-child(6){transition-delay:.35s;}
+
+  /* ---------- CTA WHATSAPP ---------- */
+  .cta-whatsapp{
+    background:linear-gradient(120deg, var(--gold-deep) 0%, var(--gold) 48%, var(--gold-bright) 100%);
+    color:var(--onyx);
+    text-align:center;
+  }
+  .cta-whatsapp .section-inner{max-width:680px; margin:0 auto;}
+  .cta-whatsapp h2{color:var(--onyx); font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:12px;}
+  .cta-whatsapp p{color:rgba(10,9,8,.75); font-size:1.02rem; margin-bottom:30px;}
+  .btn-whatsapp{
+    display:inline-flex; align-items:center; gap:12px;
+    background:var(--onyx); color:var(--bone);
+    font-weight:600; font-size:1rem;
+    padding:18px 32px; border-radius:100px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-whatsapp svg{width:22px; height:22px; flex-shrink:0;}
+  .btn-whatsapp:hover{transform:translateY(-3px); box-shadow:0 14px 36px rgba(0,0,0,.45);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:52px 28px 28px; border-top:1px solid rgba(205,157,58,.14);}
+  .footer-inner{
+    max-width:var(--container); margin:0 auto 28px;
+    display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
+  }
+  .footer-brand{display:flex; align-items:center; gap:14px;}
+  .footer-brand .logo-badge{width:44px; height:44px;}
+  .footer-name{font-family:'Oswald',sans-serif; letter-spacing:.08em; font-size:.95rem; color:var(--bone);}
+  .footer-tag{font-size:.85rem; margin-top:2px;}
+  .footer-contact{text-align:right; font-size:.92rem;}
+  .footer-contact a{color:var(--gold-bright); font-weight:600;}
+  .footer-contact p{margin-top:4px; font-size:.85rem;}
+  .footer-copy{
+    max-width:var(--container); margin:0 auto; padding-top:22px;
+    border-top:1px solid rgba(255,255,255,.06);
+    font-size:.8rem; color:var(--steel-light); text-align:center;
+  }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .floating-whatsapp{
+    position:fixed; right:22px; bottom:22px; z-index:150;
+    width:56px; height:56px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--onyx); box-shadow:0 10px 26px rgba(0,0,0,.5);
+    transition:transform .25s ease;
+  }
+  .floating-whatsapp svg{width:26px; height:26px;}
+  .floating-whatsapp:hover{transform:scale(1.08);}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:968px){
+    .nav-menu{
+      position:fixed; top:var(--header-h); left:0; right:0;
+      background:rgba(10,9,8,.97); backdrop-filter:blur(14px);
+      flex-direction:column; align-items:flex-start; gap:0;
+      max-height:0; overflow:hidden; transition:max-height .35s ease;
+      border-bottom:1px solid rgba(205,157,58,.15);
+    }
+    .nav-menu.open{max-height:320px;}
+    .nav-menu a{width:100%; padding:16px 28px; border-bottom:1px solid rgba(255,255,255,.05);}
+    .nav-menu a::after{display:none;}
+    .nav-toggle{display:flex;}
+    .quem-somos .section-inner{grid-template-columns:1fr; gap:36px;}
+    .hex-deco{max-width:280px; margin:0 auto;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:640px){
+    .section-pad{padding:64px 22px;}
+    .hero-intro{padding:52px 22px 36px;}
+    .services-grid{grid-template-columns:1fr;}
+    .carousel-arrow{width:38px; height:38px;}
+    .carousel-arrow.prev{left:10px;} .carousel-arrow.next{right:10px;}
+    .footer-inner{flex-direction:column; align-items:flex-start;}
+    .footer-contact{text-align:left;}
+    .btn-whatsapp{width:100%; text-align:left; padding:18px 24px;}
+    .floating-whatsapp{width:50px; height:50px; right:16px; bottom:16px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1!important; transform:none!important;}
+    *{animation-duration:.001ms!important; transition-duration:.001ms!important; scroll-behavior:auto!important;}
+  }
+</style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand">
+        <span class="logo-badge"><img src="data:image/jpeg;base64,__LOGO_BASE64__" alt="MM Montagens"></span>
+        <span class="brand-name">MM MONTAGENS</span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#inicio">Início</a>
+        <a href="#quem-somos">Quem Somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-intro" id="inicio">
+    <p class="eyebrow">MM Montagens</p>
+    <h1>Montagem de móveis com precisão em Belo Horizonte</h1>
+    <p class="hero-sub">Atendemos residências, lojas e empresas em toda a região metropolitana, com agilidade e cuidado em cada montagem.</p>
+    <a class="btn-ghost" href="#servicos">Ver serviços ↓</a>
+  </section>
+
+  <!--
+    GALERIA: cada .slide-placeholder abaixo é um espaço reservado.
+    Para colocar uma foto real, troque o conteúdo da div por:
+    <img src="caminho-da-sua-foto.jpg" alt="Descrição do móvel montado" style="width:100%;height:100%;object-fit:cover;">
+  -->
+  <section class="carousel-section" aria-label="Galeria de móveis montados">
+    <div class="carousel" id="carousel">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <div class="slide-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              <p>Guarda-roupa montado — adicione sua foto aqui</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              <p>Cozinha planejada — adicione sua foto aqui</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              <p>Home office montado — adicione sua foto aqui</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              <p>Cama e estante montadas — adicione sua foto aqui</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              <p>Rack e painel de TV — adicione sua foto aqui</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              <p>Móveis em geral — adicione sua foto aqui</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow prev" id="prevBtn" aria-label="Imagem anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="carousel-arrow next" id="nextBtn" aria-label="Próxima imagem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </section>
+
+  <div class="hex-divider"></div>
+
+  <section class="quem-somos section-pad" id="quem-somos">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="eyebrow">// Sobre nós</p>
+        <h2>Quem Somos</h2>
+        <!-- Texto de partida com base no que você descreveu — edite/substitua como preferir -->
+        <p>A MM Montagens é uma empresa especializada em montagem de móveis, atuando com excelência em toda a região metropolitana de Belo Horizonte.</p>
+        <p>Ao longo da nossa trajetória, construímos uma reputação sólida no setor, prestando serviços para lojas de destaque no mercado mobiliário, como a Lojas Mobile — sempre seguindo um padrão rigoroso de qualidade na entrega e na montagem dos móveis.</p>
+        <p>Contamos com uma equipe qualificada e experiente, pronta para atender residências e empresas com agilidade, cuidado e comprometimento em cada projeto.</p>
+      </div>
+      <svg class="hex-deco reveal" viewBox="0 0 420 340" aria-hidden="true">
+        <defs><polygon id="hx" points="20,1 60,1 80,35 60,69 20,69 0,35"/></defs>
+        <use href="#hx" class="hg" transform="translate(50,20) scale(1.5)" fill="none" stroke-width="1.1" opacity="0.55"/>
+        <use href="#hx" class="hs" transform="translate(210,0) scale(0.85)" fill="none" stroke-width="1" opacity="0.35"/>
+        <use href="#hx" class="hg" transform="translate(250,110) scale(1.9)" fill="rgba(205,157,58,0.05)" stroke-width="1.2" opacity="0.6"/>
+        <use href="#hx" class="hs" transform="translate(60,150) scale(1.15)" fill="none" stroke-width="1" opacity="0.3"/>
+        <use href="#hx" class="hg" transform="translate(170,230) scale(0.7)" fill="none" stroke-width="1" opacity="0.4"/>
+        <use href="#hx" class="hs" transform="translate(280,250) scale(1.3)" fill="none" stroke-width="1" opacity="0.28"/>
+        <use href="#hx" class="hg" transform="translate(10,255) scale(0.95)" fill="none" stroke-width="1" opacity="0.35"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="servicos section-pad" id="servicos">
+    <div class="section-inner">
+      <p class="eyebrow center">// O que montamos</p>
+      <h2 class="center">Nossos Serviços</h2>
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="hex-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="rgba(205,157,58,0.06)"/>
+              <rect x="8.3" y="6.5" width="7.4" height="11" rx="0.6"/>
+              <line x1="12" y1="6.5" x2="12" y2="17.5"/>
+              <circle cx="10.6" cy="12" r="0.35" fill="var(--gold)" stroke="none"/>
+              <circle cx="13.4" cy="12" r="0.35" fill="var(--gold)" stroke="none"/>
+            </svg>
+          </div>
+          <h3>Guarda-roupas e Closets</h3>
+          <p>Módulos, portas de correr e organizadores internos montados com precisão.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="hex-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="rgba(205,157,58,0.06)"/>
+              <rect x="6.5" y="13.5" width="11" height="5" rx="0.5"/>
+              <line x1="6.5" y1="10.5" x2="17.5" y2="10.5"/>
+              <rect x="7.7" y="6" width="3.6" height="4" rx="0.4"/>
+              <rect x="12.7" y="6" width="3.6" height="4" rx="0.4"/>
+            </svg>
+          </div>
+          <h3>Cozinhas Planejadas</h3>
+          <p>Armários, balcões e módulos superiores alinhados e nivelados.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="hex-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="rgba(205,157,58,0.06)"/>
+              <rect x="8.5" y="6.5" width="7" height="5" rx="0.5"/>
+              <line x1="12" y1="11.5" x2="12" y2="13.5"/>
+              <line x1="6.5" y1="16.5" x2="17.5" y2="16.5"/>
+              <line x1="8" y1="13.5" x2="16" y2="13.5"/>
+              <line x1="8" y1="13.5" x2="8" y2="16.5"/>
+              <line x1="16" y1="13.5" x2="16" y2="16.5"/>
+            </svg>
+          </div>
+          <h3>Escritório e Home Office</h3>
+          <p>Mesas, estantes e suportes prontos para o seu dia a dia de trabalho.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="hex-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="rgba(205,157,58,0.06)"/>
+              <rect x="7" y="6" width="10" height="12" rx="0.6"/>
+              <line x1="7" y1="10.3" x2="17" y2="10.3"/>
+              <line x1="7" y1="14.3" x2="17" y2="14.3"/>
+            </svg>
+          </div>
+          <h3>Camas, Cômodas e Estantes</h3>
+          <p>Do quarto à sala, cada peça fixada com firmeza e acabamento limpo.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="hex-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="rgba(205,157,58,0.06)"/>
+              <rect x="6.5" y="7.5" width="11" height="7" rx="0.6"/>
+              <line x1="9.5" y1="17.5" x2="14.5" y2="17.5"/>
+              <line x1="12" y1="14.5" x2="12" y2="17.5"/>
+            </svg>
+          </div>
+          <h3>Racks e Painéis de TV</h3>
+          <p>Fixação segura na parede, com esconde-fios quando necessário.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="hex-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="rgba(205,157,58,0.06)"/>
+              <polygon points="12,7.3 15,9 15,12.4 12,14.1 9,12.4 9,9" fill="rgba(205,157,58,0.1)"/>
+              <circle cx="12" cy="10.7" r="1.6"/>
+            </svg>
+          </div>
+          <h3>Móveis em Geral</h3>
+          <p>Recebeu um móvel novo? Nós montamos, de qualquer marca ou loja.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-whatsapp section-pad" id="contato">
+    <div class="section-inner">
+      <h2>Pronto para montar seus móveis?</h2>
+      <p>Fale agora com um de nossos montadores e receba seu orçamento sem compromisso.</p>
+      <a class="btn-whatsapp" href="https://wa.me/5531991562261?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MM%20Montagens%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20montagem%20de%20m%C3%B3veis." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><circle cx="8" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="0.9" fill="currentColor" stroke="none"/></svg>
+        Entre em contato com um de nossos montadores
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-badge"><img src="data:image/jpeg;base64,__LOGO_BASE64__" alt="MM Montagens"></span>
+        <div>
+          <p class="footer-name">MM MONTAGENS</p>
+          <p class="footer-tag">Montagem de móveis na Grande Belo Horizonte</p>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <a href="https://wa.me/5531991562261" target="_blank" rel="noopener">(31) 99156-2261</a>
+        <p>Região Metropolitana de Belo Horizonte — MG</p>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 MM Montagens. Todos os direitos reservados.</p>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/5531991562261" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><circle cx="8" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="0.9" fill="currentColor" stroke="none"/></svg>
+  </a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function () {
+    var isOpen = navMenu.classList.toggle('open');
+    navToggle.classList.toggle('active', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      navMenu.classList.remove('open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var track = document.getElementById('carouselTrack');
+  var slides = Array.prototype.slice.call(track.children);
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var dotsWrap = document.getElementById('carouselDots');
+  var carousel = document.getElementById('carousel');
+  var total = slides.length;
+  var index = 0;
+  var timer = null;
+
+  slides.forEach(function (_, i) {
+    var dot = document.createElement('button');
+    dot.className = 'dot';
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Ir para o slide ' + (i + 1));
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', function () { goTo(i); });
+    dotsWrap.appendChild(dot);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function render() {
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    dots.forEach(function (d, i) { d.classList.toggle('active', i === index); });
+  }
+  function goTo(i) { index = (i + total) % total; render(); restart(); }
+  function next() { goTo(index + 1); }
+  function prev() { goTo(index - 1); }
+  function restart() { clearInterval(timer); timer = setInterval(next, 5000); }
+
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+  carousel.addEventListener('mouseenter', function () { clearInterval(timer); });
+  carousel.addEventListener('mouseleave', restart);
+
+  carousel.setAttribute('tabindex', '0');
+  carousel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'ArrowRight') next();
+  });
+
+  var touchStartX = 0;
+  track.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    var diff = e.changedTouches[0].clientX - touchStartX;
+    if (diff > 40) prev(); else if (diff < -40) next();
+  }, { passive: true });
+
+  render();
+  restart();
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); });
+  }
+});
+</script>
+</body>
+</html>
